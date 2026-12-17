@@ -35,6 +35,11 @@ python -m http.server 37812 --directory homepage
   **Secret key(`sb_secret_…`)·service_role 키는 절대 넣지 않는다** — 공개 파일이다(넣으면 페이지가 거부).
 - `OPERATOR`: 상호·대표자·사업자등록번호 등. 비어 있는 항목은 하단에 '운영사 정보 등록 필요'로 표시된다. 확인된 실제 값만 넣는다.
 
+## 공개 주소 (2026-12-18)
+
+- https://thinqmaster.github.io/linkv-site/ — 공개 저장소 `thinqmaster/linkv-site`(GitHub Pages, main / root)에 이 폴더를 복사해 올린다.
+- 이 폴더를 고치면 `D:\THINQMASTER-AX\project\linkv-site`에 복사 → 커밋 → push 해야 공개본이 바뀐다.
+
 ## 운영(상용) 호스팅
 
 1. `homepage/` 폴더를 정적 호스팅(HTTPS)에 그대로 올린다(사이트 루트에 `index.html`이 오도록 — 로그인 복귀 주소가 `origin + /admin.html`).
