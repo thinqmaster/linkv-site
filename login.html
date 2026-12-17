@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>로그인 — 링크 보이스 (Link-V)</title>
+<meta name="description" content="카카오 또는 구글 계정으로 링크 보이스 관리자 페이지에 로그인합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312161A'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2300C853'/%3E%3Cpath d='M16 20a20 20 0 0 0 0 24M48 20a20 20 0 0 1 0 24' stroke='%2300C853' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('linkv.theme_mode')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+</head>
+<body data-page="login">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="링크 보이스 (Link-V) 홈"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12161A" stroke="#00C853" stroke-width="2"/><circle cx="32" cy="32" r="11" fill="#00C853"/><path d="M16 20a20 20 0 0 0 0 24M48 20a20 20 0 0 1 0 24" stroke="#00C853" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span>링크 보이스 <small>Link-V</small></span></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="pricing.html">요금제</a></li>
+        <li><a href="guide.html">이용 가이드</a></li>
+        <li><a href="login.html" aria-current="page">로그인</a></li>
+        <li><a href="admin.html">관리자</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section>
+  <div class="wrap" style="max-width:560px">
+    <h1>로그인</h1>
+    <p class="lead">앱에서 쓰는 카카오·구글 계정으로 로그인하면 관리자 페이지를 열 수 있습니다. 보이는 데이터 범위는 서버 권한이 정합니다.</p>
+    <div id="login-status" aria-live="polite"></div>
+    <div class="card">
+      <div class="actions" style="flex-direction:column;margin-top:0">
+        <button class="btn kakao" type="button" data-provider="kakao">카카오로 시작하기</button>
+        <button class="btn google" type="button" data-provider="google">구글로 시작하기</button>
+      </div>
+      <p class="dim small" style="margin-top:1em">Link-V는 이메일 없이 닉네임으로 회원을 식별합니다. 다만 로그인 서버(Supabase)가 카카오에 이메일 동의를 항상 함께 요청하므로, 카카오 앱이 비즈 앱으로 전환되기 전에는 카카오 로그인이 KOE205 오류로 실패할 수 있습니다(구글 로그인은 정상). 로그인하면 <a href="privacy.html">개인정보처리방침</a>에 동의한 것으로 봅니다.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>링크 보이스 (Link-V)</strong> — 누르고 말하면 현장이 연결됩니다.</p>
+    <div id="site-footer-info"><noscript><p class="placeholder">운영사 정보 등록 필요</p></noscript></div>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="pricing.html">요금제</a> · <a href="guide.html">이용 가이드</a></p>
+    <p>모든 요금은 VAT 별도입니다. PG 결제는 준비 중입니다.</p>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

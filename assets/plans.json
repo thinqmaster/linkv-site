@@ -1,0 +1,48 @@
+{
+  "_source": "lib/services/plan_catalog.dart (PlanCatalog) — 확정 요금표 2026-12-09. 값을 바꿀 때는 두 파일을 함께 수정한다.",
+  "currency": "KRW",
+  "vatNote": "VAT 별도",
+  "paymentNote": "PG 결제는 준비 중입니다. 신청 버튼은 신청 내역만 기록하며 청구되지 않습니다.",
+  "free": { "id": "free", "label": "일반 무료", "maxMembers": 2, "monthly": 0 },
+  "team": {
+    "id": "team",
+    "label": "일반 팀 구독",
+    "baseMembers": 4,
+    "baseMonthly": 9900,
+    "perExtraMember": 1900,
+    "maxMembers": 200
+  },
+  "passes": [
+    { "id": "pass_1d", "label": "1일 패스", "hours": 24, "maxMembers": 10, "price": 14900 },
+    { "id": "pass_3d", "label": "3일 패스", "hours": 72, "maxMembers": 15, "price": 29900 },
+    { "id": "pass_7d", "label": "7일 패스", "hours": 168, "maxMembers": 30, "price": 59000 }
+  ],
+  "business": {
+    "id": "business",
+    "label": "비즈니스 구독",
+    "maxMembers": 1000,
+    "overNote": "1,000명 초과 별도 견적",
+    "tiers": [
+      { "maxMembers": 50, "monthly": 129000 },
+      { "maxMembers": 100, "monthly": 239000 },
+      { "maxMembers": 150, "monthly": 339000 },
+      { "maxMembers": 200, "monthly": 429000 },
+      { "maxMembers": 300, "monthly": 599000 },
+      { "maxMembers": 500, "monthly": 920000 },
+      { "maxMembers": 1000, "monthly": 1690000 }
+    ]
+  },
+  "featuresNote": "유료 플랜(팀·단건·비즈니스) 기준 표기. 무료 플랜의 기능 범위(— 표시)는 앱 안내를 따릅니다.",
+  "features": [
+    { "name": "무전(누르고 말하기·긴급 호출)", "free": true, "team": true, "pass": true, "business": true },
+    { "name": "STT 채팅(받아쓰기 기록)", "free": null, "team": true, "pass": true, "business": true },
+    { "name": "관제 지도", "free": null, "team": true, "pass": true, "business": true },
+    { "name": "육하원칙 보고서", "free": null, "team": true, "pass": true, "business": true },
+    { "name": "전자근로계약", "free": false, "team": false, "pass": false, "business": true },
+    { "name": "GPS 출퇴근", "free": false, "team": false, "pass": false, "business": true },
+    { "name": "급여/세무 정산", "free": false, "team": false, "pass": false, "business": true },
+    { "name": "은행 이체 엑셀", "free": false, "team": false, "pass": false, "business": true },
+    { "name": "시간별 종합보고서", "free": false, "team": false, "pass": false, "business": true },
+    { "name": "3계층 권한(현장×업체×직종)", "free": false, "team": false, "pass": false, "business": true }
+  ]
+}

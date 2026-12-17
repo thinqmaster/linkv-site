@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>근로계약서 열기 — 링크 보이스 (Link-V)</title>
+<meta name="description" content="Link-V 근로계약서 링크 안내: 앱으로 열기, 앱 설치 후 이어서 열기.">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('linkv.theme_mode')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<!--
+  로직 트리 F-W01 '앱 없음' 경로(2026-12-17, 갈래 B). 정적 안내 페이지 — 계약 내용·개인정보는 담지 않고 다루지 않는다.
+  사용: https://<운영 도메인>/contract.html?code=<계약 코드 10자>
+  - [Link-V 앱으로 열기] = com.thinqmaster.linkv://contract?code=… (앱이 있으면 계약서가 열린다)
+  - 앱이 없으면 스토어 설치 → 설치 후 이 페이지를 다시 열거나 앱의 [초대 코드] 칸에 계약 코드를 넣는다.
+  스토어 주소는 출시 후 STORE 값에 넣는다(비어 있으면 '스토어 등록 준비 중'으로 표시). 아직 호스팅에 올리지 않았다.
+-->
+</head>
+<body data-page="contract">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="링크 보이스 (Link-V) 홈"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12161A" stroke="#00C853" stroke-width="2"/><circle cx="32" cy="32" r="11" fill="#00C853"/><path d="M16 20a20 20 0 0 0 0 24M48 20a20 20 0 0 1 0 24" stroke="#00C853" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span>링크 보이스 <small>Link-V</small></span></a>
+  </div>
+</header>
+<main id="main">
+<section class="legal">
+  <div class="wrap" style="max-width:640px">
+    <h1>근로계약서 열기</h1>
+    <p>근로계약서는 <strong>Link-V 앱</strong>에서 확인하고 서명합니다. 계약 내용과 서명은 이 페이지에 표시되지 않습니다.</p>
+
+    <h2>1. 앱이 있으면</h2>
+    <p><a id="open-app" class="btn" href="#">Link-V 앱으로 열기</a></p>
+    <p>계약 코드: <strong id="code" style="font-family:monospace">—</strong></p>
+
+    <h2>2. 앱이 없으면</h2>
+    <ol>
+      <li>아래에서 Link-V를 설치합니다.</li>
+      <li>설치한 뒤 이 페이지로 돌아와 <strong>[Link-V 앱으로 열기]</strong>를 누르거나, 앱의 <strong>[초대 코드]</strong> 칸에 위 계약 코드를 넣습니다.</li>
+      <li>로그인 → 본인 확인(이름·휴대폰) → 계약서 확인 → 급여 계좌 → 서명 순서로 진행합니다.</li>
+    </ol>
+    <p id="stores"></p>
+
+    <p class="notice">링크가 열리지 않거나 계약 내용이 다르면 계약서를 보낸 업체 노무 담당자에게 문의하세요. 앱에서 [수정 요청]을 보낼 수도 있습니다.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>링크 보이스 (Link-V)</strong> — 누르고 말하면 현장이 연결됩니다.</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="guide.html">이용 가이드</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  // 스토어 주소 — 출시 후 실제 주소만 넣는다(지어내지 않음).
+  var STORE = { ios: '', android: '' };
+  var code = new URLSearchParams(location.search).get('code') || '';
+  var valid = /^[A-Za-z0-9_-]{10}$/.test(code);
+  var codeEl = document.getElementById('code');
+  var open = document.getElementById('open-app');
+  if (valid) {
+    codeEl.textContent = code;
+    open.href = 'com.thinqmaster.linkv://contract?code=' + encodeURIComponent(code);
+  } else {
+    codeEl.textContent = '(링크에 계약 코드가 없습니다)';
+    open.setAttribute('aria-disabled', 'true');
+    open.removeAttribute('href');
+  }
+  var s = document.getElementById('stores');
+  var parts = [];
+  if (STORE.ios) parts.push('<a class="btn" href="' + STORE.ios + '">App Store</a>');
+  if (STORE.android) parts.push('<a class="btn" href="' + STORE.android + '">Google Play</a>');
+  s.innerHTML = parts.length ? parts.join(' ') : '<span class="placeholder">스토어 등록 준비 중 — 설치 방법은 노무 담당자에게 안내받으세요</span>';
+})();
+</script>
+</body>
+</html>
